@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RUTA_PROYECTO=$(find $HOME -type d -name BADAFBLNG)
+RUTA_PROYECTO=$(find /home/ -type d -name BADAFBLNG)
 LOG_FILE="$RUTA_PROYECTO/logs/logs_despliegue.txt"
 
 log() {
