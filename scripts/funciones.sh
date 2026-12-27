@@ -13,7 +13,6 @@ log() {
 }
 
 estructura_inicial() {
-    log "INFO" "chequeando que la carpeta logs exista"
     if [ -d "${RUTA_PROYECTO}/logs" ]; then
         log "INFO" "La carpeta logs existe"
         log "INFO" "No hacemos nada"
