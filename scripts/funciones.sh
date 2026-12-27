@@ -21,6 +21,9 @@ clonar_repositorio(){
     log "INFO" "Clonando el repositorio ${REPO_URL} "
     git clone --quiet --single-branch -b "$BRANCH" "$REPO_URL" "$DEST_DIR"
     log "INFO" "Repositorio clonado con exito"
+    chown ed:ed "$DEST_DIR"
+    chmod 755 "$DEST_DIR"
+    log "INFO" "Asignando los permisos que van a ${DEST_DIR}"
 }
 
 estructura_inicial() {
