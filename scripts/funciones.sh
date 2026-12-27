@@ -1,8 +1,7 @@
 #!/bin/bash
 
-
-ruta_proyecto=$(find $HOME -type d -name BADAFBLNG)
-LOG_FILE="$ruta_proyecto/logs/logs_despliegue.txt"
+RUTA_PROYECTO=$(find $HOME -type d -name BADAFBLNG)
+LOG_FILE="$RUTA_PROYECTO/logs/logs_despliegue.txt"
 
 log() {
     local NIVEL="$1"
@@ -13,4 +12,10 @@ log() {
     echo "$MENSAJE"
 }
 
-echo $LOG_FILE
+instalar_paqueteria(){
+    log "INFO" "Instalando python 3, pip env nginx y git"
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -qq > /dev/null 2>&1 && \
+    apt-get install -y -qq python3 python3-pip python3-venv nginx git > /dev/null 2>&1
+    log "INFO" "Paqueteria instalada"
+}
