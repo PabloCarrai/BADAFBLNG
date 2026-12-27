@@ -10,6 +10,7 @@ En el readme dejo el detalle. Pero en si es mi solucion a un reto.
 ## Por hacer.
 ---
 - [x] Instale dependencias necesarias: Python, pip, virtualenv, Nginx y Git.
+- [x] Clonar el repositorio
 - [x] Instalar_dependencias
 - [ ] Cree un entorno virtual, instale dependencias y clone la app:
 - [ ] Configure Gunicorn para correr la app
