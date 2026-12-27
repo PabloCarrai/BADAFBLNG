@@ -6,11 +6,10 @@
 
 
 
-
-
-
-#	Si la carpeta logs no existe, los logs no van a andar.
-estructura_inicial
-
-#	Probando que ande esta funcion
-instalar_paqueteria
+if [ -d "${RUTA_PROYECTO}/logs" ]; then
+        #	Instalamos paqueteria 
+	instalar_paqueteria 
+else
+	# 	Ya se que esto es muy repetitivo, pero me parece mejor por ahi
+	estructura_inicial
+fi
