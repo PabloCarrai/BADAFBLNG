@@ -3,6 +3,10 @@
 RUTA_PROYECTO=$(find /home/ -type d -name BADAFBLNG)
 LOG_FILE="$RUTA_PROYECTO/logs/logs_despliegue.txt"
 
+REPO_URL="https://github.com/roxsross/devops-static-web.git"
+BRANCH="booklibrary"
+DEST_DIR="/home/ed/devops-static-web"
+
 log() {
     local NIVEL="$1"
     local MENSAJE="$2"
@@ -10,6 +14,13 @@ log() {
     FECHA=$(date "+%Y-%m-%d %H:%M:%S")
     echo "[$FECHA] [$NIVEL] $MENSAJE" >> "$LOG_FILE"
     echo "$MENSAJE"
+}
+
+clonar_repositorio(){
+    export GIT_TERMINAL_PROMPT=0
+    log "INFO" "Clonando el repositorio ${REPO_URL} "
+    git clone --quiet --single-branch -b "$BRANCH" "$REPO_URL" "$DEST_DIR"
+    log "INFO" "Repositorio clonado con exito"
 }
 
 estructura_inicial() {
