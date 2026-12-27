@@ -12,7 +12,7 @@ if [[ "$EUID" -eq 0 ]]; then
 		estructura_inicial
 	fi
 else
-	log "ERROR" "Necesitamos permisos de sudo "
+	echo "ERROR Necesitamos permisos de sudo "
 	exit 1
 fi
 
