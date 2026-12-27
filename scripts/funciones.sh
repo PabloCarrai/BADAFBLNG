@@ -18,7 +18,6 @@ estructura_inicial() {
         log "INFO" "La carpeta logs existe"
         log "INFO" "No hacemos nada"
     else
-        log "WARN" "Creando carpeta logs"
         mkdir -p "${RUTA_PROYECTO}/logs"
         chown ed:ed "${RUTA_PROYECTO}/logs"
         chmod 755 "${RUTA_PROYECTO}/logs"
