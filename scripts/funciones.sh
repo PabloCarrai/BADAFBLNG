@@ -65,7 +65,6 @@ acomodar_script(){
 
 armar_entorno() {
   log "INFO" "Instalando dependencias y requerimientos"
-  runuser -u ed -w "${DEST_DIR}" -- "${DEST_DIR}/levantar_dependencias.sh"
+  runuser -u ed -- bash -c 'cd "$1" && "./levantar_dependencias.sh"' _ "${DEST_DIR}"
   log "INFO" "Listo "
 }
-
