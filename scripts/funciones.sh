@@ -62,3 +62,17 @@ armar_entorno() {
   runuser -u ed -- bash -c 'cd "$1" && "./levantar_dependencias.sh"' _ "${DEST_DIR}"
   log "INFO" "Listo "
 }
+
+mover_conf_systemd(){
+    log "INFO" "Listo "
+    conf_syst=$(find /home/ -type f -name *.service)
+    log "INFO" "Listo "
+    dest_syst="/etc/systemd/system/"
+    log "INFO" "Listo "
+    cp "$conf_syst" "$dest_syst"
+    log "INFO" "Listo "
+    systemctl daemon-reload
+    log "INFO" "Listo "
+    systemctl enable --now booklibrary.service
+    systemctl status booklibrary.service
+}
