@@ -63,4 +63,8 @@ acomodar_script(){
   log "INFO" "Script listo para andar. "
 }
 
-
+armar_entorno() {
+  log "INFO" "Instalando dependencias y requerimientos"  
+  runuser -u ed -- "${DEST_DIR}/levantar_dependencias.sh"
+  log "INFO" "Listo "  
+}

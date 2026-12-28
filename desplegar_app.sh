@@ -4,10 +4,10 @@
 
 if [[ "$EUID" -eq 0 ]]; then
 	if [ -d "${RUTA_PROYECTO}/logs" ]; then
-		#	Instalamos paqueteria
-		#instalar_paqueteria
+		instalar_paqueteria
 		clonar_repositorio
 		acomodar_script
+		armar_entorno
 	else
 		# Ya se que esto es muy repetitivo, pero me parece mejor por ahi
 		estructura_inicial
