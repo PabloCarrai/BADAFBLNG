@@ -45,3 +45,22 @@ instalar_paqueteria(){
     apt-get install -y -qq python3 python3-pip python3-venv nginx git > /dev/null 2>&1
     log "INFO" "Paqueteria instalada"
 }
+
+acomodar_script(){
+  log "INFO" "Buscando script a copiar  "
+  dep=$(find /home -type f -name levantar_dependencias.sh)
+  echo "$dep"
+}
+
+acomodar_script(){
+  log "INFO" "Buscando script a copiar  "
+  dep=$(find /home -type f -name levantar_dependencias.sh)
+  log "INFO" "Copiando script a destino  "
+  cp "${dep}"  "${DEST_DIR}"
+  log "INFO" "Ajustando permisos "
+  chown -R ed:ed "${DEST_DIR}"
+  chmod +x "${DEST_DIR}/levantar_dependencias.sh"
+  log "INFO" "Script listo para andar. "
+}
+
+
