@@ -31,7 +31,7 @@ sudo bash desplegar_app.sh
 - [x] Clonar el repositorio
 - [x] Instalar_dependencias
 - [x] Cree un entorno virtual, instale dependencias y clone la app:
-- [ ] Configure Gunicorn para correr la app
+- [x] Configure Gunicorn para correr la app
 - [ ] Configure Nginx para redirigir al puerto 8000 de Gunicorn.
 - [ ] Reinicie servicios y verifique que todo esté online.
 - [ ] Guarde logs del proceso en logs_despliegue.txt
