@@ -8,6 +8,7 @@ if [[ "$EUID" -eq 0 ]]; then
 		clonar_repositorio
 		acomodar_script
 		armar_entorno
+		mover_conf_systemd
 	else
 		# Ya se que esto es muy repetitivo, pero me parece mejor por ahi
 		estructura_inicial
