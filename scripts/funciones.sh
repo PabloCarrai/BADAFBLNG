@@ -49,12 +49,6 @@ instalar_paqueteria(){
 acomodar_script(){
   log "INFO" "Buscando script a copiar  "
   dep=$(find /home -type f -name levantar_dependencias.sh)
-  echo "$dep"
-}
-
-acomodar_script(){
-  log "INFO" "Buscando script a copiar  "
-  dep=$(find /home -type f -name levantar_dependencias.sh)
   log "INFO" "Copiando script a destino  "
   cp "${dep}"  "${DEST_DIR}"
   log "INFO" "Ajustando permisos "
