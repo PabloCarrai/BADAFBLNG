@@ -98,3 +98,21 @@ configurar_nginx(){
 	fi
 	log "INFO" "Listo"
 }
+
+chequear_servicios(){
+	SERVICIOS=("nginx" "booklibrary")
+	log "INFO" "Iniciando chequeo de los servicios  "
+	for SERVICIO in "${SERVICIOS[@]}"; do
+		log "INFO" "Verificando que los servicios esten o no habilitados y activos...  "
+		if ! systemctl is-enabled --quiet "$SERVICIO" || ! systemctl is-active --quiet "$SERVICIO"; then
+			log "WARN" "Habilitando/Iniciando $SERVICIO...  "
+			if systemctl enable --now "$SERVICIO" &>/dev/null; then
+				log "INFO" "Habilitando/Iniciando $SERVICIO...  "
+			else
+				log "ERROR" "Error al Habilitar/Iniciar $SERVICIO...  "
+			fi
+		else
+			log "INFO" "El $SERVICIO ya esta funcionando y habilitado...  "
+		fi
+	done
+}

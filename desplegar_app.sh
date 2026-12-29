@@ -10,6 +10,7 @@ if [[ "$EUID" -eq 0 ]]; then
 		armar_entorno
 		mover_conf_systemd
 		configurar_nginx
+		chequear_servicios
 	else
 		# Ya se que esto es muy repetitivo, pero me parece mejor por ahi
 		estructura_inicial
