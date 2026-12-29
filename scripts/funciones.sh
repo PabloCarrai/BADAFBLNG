@@ -88,8 +88,6 @@ configurar_nginx(){
 	log "INFO" "Seteando permisos..."
 	#	Doy permisos
 	chmod 644 "$destcnginx"
-	log "INFO" "Generamdo enlace simbolicos"
-	ln -s "${destcnginx}booklibrary" /etc/nginx/sites-enabled/
 	log "INFO" "Reiniciando nginx si todo esta ok..."
 	if sudo nginx -t >/dev/null 2>&1; then
 		sudo systemctl reload nginx
