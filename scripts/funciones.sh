@@ -80,7 +80,7 @@ mover_conf_systemd(){
 configurar_nginx(){
 	log "INFO" "Configurando nginx..."
 	destcnginx="/etc/nginx/sites-enabled/"
-	confnginx=$(find /home/ed -type f -name "booklibrary")
+	confnginx=$(find /home/ed -path '*/.git' -prune -o -type f -name "booklibrary" -print | head -n 1)	
 	log "INFO" "Eliminando default...."
 	rm -f "${destcnginx}default"
 	log "INFO" "Copiando nuestra configuracion"
