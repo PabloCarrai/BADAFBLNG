@@ -76,3 +76,27 @@ mover_conf_systemd(){
     systemctl enable --now booklibrary.service
     systemctl status booklibrary.service
 }
+
+configurar_nginx(){
+	log "INFO" "Configurando nginx..."
+	destcnginx="/etc/nginx/sites-enabled/"
+	confnginx=$(find /home/ed -type f -name "booklibrary")
+	log "INFO" "Eliminando default...."
+	rm -f "${destcnginx}default"
+	log "INFO" "Copiando nuestra configuracion"
+	cp "$confnginx" "$destcnginx"
+	log "INFO" "Seteando permisos..."
+	#	Doy permisos
+	chmod 644 "$destcnginx"
+	log "INFO" "Generamdo enlace simbolicos"
+	ln -s "${destcnginx}booklibrary" /etc/nginx/sites-enabled/
+	log "INFO" "Reiniciando nginx si todo esta ok..."
+	if sudo nginx -t >/dev/null 2>&1; then
+		sudo systemctl reload nginx
+	else
+		log "ERROR" "Problemas con la configuracion de nginx..."
+		sudo nginx -t
+		exit 1
+	fi
+	log "INFO" "Listo"
+}

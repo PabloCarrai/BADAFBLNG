@@ -9,6 +9,7 @@ if [[ "$EUID" -eq 0 ]]; then
 		acomodar_script
 		armar_entorno
 		mover_conf_systemd
+		configurar_nginx
 	else
 		# Ya se que esto es muy repetitivo, pero me parece mejor por ahi
 		estructura_inicial
