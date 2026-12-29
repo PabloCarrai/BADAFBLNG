@@ -54,7 +54,7 @@ acomodar_script(){
   log "INFO" "Ajustando permisos "
   chown -R ed:ed "${DEST_DIR}"
   chmod +x "${DEST_DIR}/levantar_dependencias.sh"
-  log "INFO" "Script listo para andar. "
+  log "INFO" "Script listo para hacer lo que corresponde. "
 }
 
 armar_entorno() {
@@ -64,15 +64,15 @@ armar_entorno() {
 }
 
 mover_conf_systemd(){
-    log "INFO" "Listo "
+    log "INFO" "Buscando ruta absoluta al archivo de servicio "
     conf_syst=$(find /home/ -type f -name *.service)
-    log "INFO" "Listo "
+    log "INFO" "Seteando destino del script anterior "
     dest_syst="/etc/systemd/system/"
-    log "INFO" "Listo "
+    log "INFO" "Copiando archivo de servicio a destino "
     cp "$conf_syst" "$dest_syst"
-    log "INFO" "Listo "
+    log "INFO" "Recargando demonio "
     systemctl daemon-reload
-    log "INFO" "Listo "
+    log "INFO" "Haciendo funcional dicho servicio en systemd "
     systemctl enable --now booklibrary.service
     systemctl status booklibrary.service
 }
